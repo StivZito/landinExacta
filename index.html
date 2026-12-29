@@ -109,13 +109,17 @@
   .aviso { font-size: .8rem; color: var(--gris); margin: 1rem 0; }
   button.boton { font-family: inherit; cursor: pointer; }
   .resultado { margin: 1rem 0 0; font-weight: 600; }
-  .resultado.bien { color: #0a6b43; }
   .resultado.mal { color: #a3261b; }
   button.boton:disabled { opacity: .6; cursor: wait; }
-  footer { border-top: 1px solid #e3ecf0; padding: 2rem 0 5.5rem; color: var(--gris); font-size: .85rem; }
-  footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-  footer a { color: var(--petroleo); }
-  .flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 6; box-shadow: 0 8px 24px rgba(0,30,45,.3); }
+  #exito { width: min(24rem, calc(100% - 2rem)); text-align: center; }
+  #exito svg { width: 64px; height: 64px; }
+  #exito h2 { font-size: 1.6rem; margin: .75rem 0 .5rem; }
+  #exito p { color: var(--gris); }
+  .resultado.bien { color: #0a6b43; }
+  footer { display: flex; align-items: center; min-height: 5rem; background: #e4e8eb; border-top: 1px solid #d3dade; color: #44565f; font-size: .85rem; }
+  footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; width: 100%; max-width: none; padding-right: 11rem; overflow-wrap: anywhere; }
+  footer a { color: #005a73; }
+  .flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 6; display: flex; align-items: center; height: 3rem; box-shadow: 0 8px 24px rgba(0,30,45,.3); }
 
   @media (max-width: 62rem) {
     .hero, .dos, .tres, .contacto { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -127,6 +131,8 @@
     .lateral { display: none; }
     .cifras, .campos { grid-template-columns: 1fr; }
     .modulos { grid-template-columns: repeat(2, 1fr); }
+    footer { font-size: .72rem; }
+    footer .ancho { padding-left: 1rem; padding-right: 9.5rem; }
   }
 </style>
 </head>
@@ -305,11 +311,20 @@
   </form>
 </dialog>
 
+<dialog id="exito" aria-labelledby="titulo-exito">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#dcf5e8"/><path d="M7 12.500l3.500 3.500L17 9" fill="none" stroke="#0a6b43" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2 id="titulo-exito">¡Mensaje enviado!</h2>
+  <p>Te responderemos al correo que nos dejaste.</p>
+  <form method="dialog"><button class="boton">Cerrar</button></form>
+</dialog>
+
 <script>
   const dialogo = document.getElementById('formulario');
   document.querySelectorAll('[data-abrir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); dialogo.showModal(); }));
   const envio = document.getElementById('envio');
   const resultado = document.getElementById('resultado');
+  const exito = document.getElementById('exito');
+  let cierre;
   envio.addEventListener('submit', async e => {
     e.preventDefault();
     const boton = envio.querySelector('[type=submit]');
@@ -321,8 +336,11 @@
       const datos = await r.json();
       if (!r.ok || !datos.success) throw new Error(datos.message);
       envio.reset();
-      resultado.classList.add('bien');
-      resultado.textContent = 'Recibimos tu mensaje. Te responderemos al correo que nos dejaste.';
+      resultado.textContent = '';
+      dialogo.close();
+      exito.showModal();
+      clearTimeout(cierre);
+      cierre = setTimeout(() => exito.close(), 4000);
     } catch {
       resultado.classList.add('mal');
       resultado.textContent = 'No pudimos enviar tu mensaje. Escríbenos a stivenprado92@hotmail.com o por WhatsApp al +593 995 466 444.';
