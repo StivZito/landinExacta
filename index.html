@@ -87,21 +87,42 @@
   .pasos h3 { color: #fff; margin: 0; }
   .pasos p { margin: 0; }
 
-  .cierre { text-align: center; }
+  .contacto { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; }
+  .contacto > div > p { color: var(--gris); }
+  .directos { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .directos a { display: block; background: var(--niebla); border-radius: 12px; padding: 1rem 1.25rem; text-decoration: none; color: var(--gris); overflow-wrap: anywhere; }
+  .directos b { display: block; color: var(--texto); }
+  .redes { display: flex; gap: .6rem; margin-top: 1.25rem; }
+  .redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--noche); }
+  .redes a:hover { background: var(--petroleo); }
+  .redes svg { width: 20px; height: 20px; fill: #fff; }
+
+  dialog { width: min(40rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); border: 0; border-radius: 16px; padding: 1.75rem; color: var(--texto); box-shadow: 0 30px 80px rgba(0,15,25,.45); }
+  dialog::backdrop { background: rgba(7,44,63,.65); }
+  .cerrar { float: right; margin: -.5rem -.5rem 0 1rem; }
+  .cerrar button { font-family: inherit; font-size: 2rem; line-height: 1; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; color: var(--gris); }
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .campos label { display: grid; gap: .3rem; font-size: .85rem; font-weight: 600; }
+  .campos .ancha { grid-column: 1 / -1; }
+  .campos input, .campos select, .campos textarea { width: 100%; font: inherit; font-size: 1rem; font-weight: 400; padding: .65rem .75rem; border: 1px solid #9fb4bf; border-radius: 8px; background: #fff; color: inherit; }
+  .campos :focus-visible { outline: 3px solid var(--cian); outline-offset: 1px; }
+  .aviso { font-size: .8rem; color: var(--gris); margin: 1rem 0; }
+  button.boton { font-family: inherit; cursor: pointer; }
+  .enviado { background: #dcf5e8; color: #0a6b43; text-align: center; font-weight: 600; margin: 0; padding: .9rem 1rem; }
   footer { border-top: 1px solid #e3ecf0; padding: 2rem 0 5.5rem; color: var(--gris); font-size: .85rem; }
   footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
   footer a { color: var(--petroleo); }
   .flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 6; box-shadow: 0 8px 24px rgba(0,30,45,.3); }
 
   @media (max-width: 62rem) {
-    .hero, .dos, .tres { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero, .dos, .tres, .contacto { grid-template-columns: 1fr; gap: 2.5rem; }
     .modulos { grid-template-columns: repeat(3, 1fr); }
     .menu { display: none; }
   }
   @media (max-width: 34rem) {
     .ventana { grid-template-columns: 1fr; }
     .lateral { display: none; }
-    .cifras { grid-template-columns: 1fr; }
+    .cifras, .campos { grid-template-columns: 1fr; }
     .modulos { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
@@ -115,11 +136,13 @@
       <a href="#modulos">ERP</a>
       <a href="#soluciones">Soluciones</a>
       <a href="#asesoria">Asesoría</a>
-      <a href="#contacto">Contacto</a>
+      <a href="#contacto" data-abrir>Contacto</a>
     </nav>
-    <a class="boton chico" href="mailto:zito351@gmail.com?subject=Quiero%20una%20asesor%C3%ADa">Contáctanos</a>
+    <a class="boton chico" href="#contacto" data-abrir>Contáctanos</a>
   </div>
 </header>
+
+<p class="enviado" id="enviado" role="status" hidden>Recibimos tu mensaje. Te responderemos al correo que nos dejaste.</p>
 
 <main>
   <div class="portada">
@@ -128,7 +151,7 @@
         <h1>Gestiona tu negocio con software <span class="marcado">a tu medida</span></h1>
         <p>Somos tu asesor de TI. Entendemos cómo trabaja tu empresa y te damos el ERP, la facturación electrónica o el desarrollo que de verdad necesita.</p>
         <div class="botones">
-          <a class="boton" href="mailto:zito351@gmail.com?subject=Quiero%20una%20asesor%C3%ADa">Pide una asesoría</a>
+          <a class="boton" href="#contacto" data-abrir>Pide una asesoría</a>
           <a class="boton claro" href="#soluciones">Conoce las soluciones</a>
         </div>
       </div>
@@ -216,12 +239,25 @@
     </div>
   </section>
 
-  <section id="contacto" class="cierre">
-    <div class="ancho">
-      <div class="centro">
+  <section id="contacto">
+    <div class="ancho contacto">
+      <div>
         <h2>¿Qué quieres resolver en tu empresa?</h2>
-        <p>Cuéntanos en un correo y conversamos.</p>
-        <p><a class="boton" href="mailto:zito351@gmail.com?subject=Quiero%20una%20asesor%C3%ADa">Pide una asesoría</a></p>
+        <p>Déjanos tus datos y cuéntanos qué necesitas.</p>
+        <p><a class="boton" href="mailto:stivenprado92@hotmail.com" data-abrir>Abrir el formulario</a></p>
+      </div>
+      <div>
+        <h3>Contactos directos</h3>
+        <ul class="directos">
+          <li><a href="mailto:stivenprado92@hotmail.com"><b>Correo</b>stivenprado92@hotmail.com</a></li>
+          <li><a href="https://wa.me/593995466444" target="_blank" rel="noopener"><b>WhatsApp</b>+593 995 466 444</a></li>
+        </ul>
+        <div class="redes">
+          <a href="https://www.linkedin.com/company/108971175/" target="_blank" rel="noopener" aria-label="LinkedIn de Exacta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.5c.6-1 1.9-1.8 3.5-1.8 2.700 0 3.7 1.700 3.700 4.600V20H17v-6c0-1.400-.3-2.400-1.700-2.400-1.500 0-1.800 1.100-1.800 2.500V20H10z"/></svg></a>
+          <a href="https://www.instagram.com/exactaec/" target="_blank" rel="noopener" aria-label="Instagram de Exacta"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3zm4 2.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM17 6a1.200 1.200 0 1 1 0 2.400A1.200 1.200 0 0 1 17 6z"/></svg></a>
+          <a href="https://x.com/exactaEC" target="_blank" rel="noopener" aria-label="X de Exacta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5.200l4.300 5.900L17.600 3H20l-6.400 7.400L21 21h-5.200l-4.600-6.400L5.600 21H3.200l6.900-7.900zm3 1.600 10.600 14.800h1.700L7.700 4.600z"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61578613530250" target="_blank" rel="noopener" aria-label="Facebook de Exacta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-8h2.700l.5-3.200h-3.200V7.700c0-.9.4-1.700 1.800-1.700h1.500V3.200S15.500 3 14.200 3c-2.700 0-4.400 1.600-4.400 4.500v2.3H7V13h2.800v8z"/></svg></a>
+        </div>
       </div>
     </div>
   </section>
@@ -230,10 +266,50 @@
 <footer>
   <div class="ancho">
     <span>© 2026 Exacta · Soluciones digitales a la medida</span>
-    <a href="mailto:zito351@gmail.com">zito351@gmail.com</a>
+    <a href="mailto:stivenprado92@hotmail.com">stivenprado92@hotmail.com</a>
   </div>
 </footer>
 
-<a class="boton flotante" href="mailto:zito351@gmail.com?subject=Consulta">Escríbenos</a>
+<a class="boton flotante" href="#contacto" data-abrir>Escríbenos</a>
+
+<dialog id="formulario" aria-labelledby="titulo-formulario">
+  <form method="dialog" class="cerrar"><button aria-label="Cerrar">×</button></form>
+  <h2 id="titulo-formulario">Conéctate con Exacta</h2>
+  <p>Completa el formulario y te responderemos por correo.</p>
+  <form action="https://formsubmit.co/stivenprado92@hotmail.com" method="POST">
+    <input type="hidden" name="_subject" value="Nueva consulta desde exactaec.com">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://exactaec.com/?enviado=1">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <div class="campos">
+      <label>Nombre *<input name="nombre" autocomplete="name" required maxlength="80"></label>
+      <label>Correo electrónico *<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
+      <label>Teléfono<input type="tel" name="telefono" autocomplete="tel" maxlength="30"></label>
+      <label>Empresa<input name="empresa" autocomplete="organization" maxlength="120"></label>
+      <label class="ancha">Asunto *
+        <select name="asunto" required>
+          <option value="">Elige una opción</option>
+          <option>Asesoría de TI</option>
+          <option>ERP Exacta</option>
+          <option>Facturación electrónica</option>
+          <option>Software a medida</option>
+          <option>Soporte</option>
+        </select>
+      </label>
+      <label class="ancha">Mensaje *<textarea name="mensaje" rows="5" required maxlength="2000"></textarea></label>
+    </div>
+    <p class="aviso">Usaremos tus datos solo para responderte. El envío lo procesa FormSubmit, un servicio externo.</p>
+    <button class="boton" type="submit">Enviar solicitud</button>
+  </form>
+</dialog>
+
+<script>
+  const dialogo = document.getElementById('formulario');
+  document.querySelectorAll('[data-abrir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); dialogo.showModal(); }));
+  if (new URLSearchParams(location.search).has('enviado')) {
+    document.getElementById('enviado').hidden = false;
+    history.replaceState(null, '', location.pathname);
+  }
+</script>
 </body>
 </html>
