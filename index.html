@@ -108,7 +108,10 @@
   .campos :focus-visible { outline: 3px solid var(--cian); outline-offset: 1px; }
   .aviso { font-size: .8rem; color: var(--gris); margin: 1rem 0; }
   button.boton { font-family: inherit; cursor: pointer; }
-  .enviado { background: #dcf5e8; color: #0a6b43; text-align: center; font-weight: 600; margin: 0; padding: .9rem 1rem; }
+  .resultado { margin: 1rem 0 0; font-weight: 600; }
+  .resultado.bien { color: #0a6b43; }
+  .resultado.mal { color: #a3261b; }
+  button.boton:disabled { opacity: .6; cursor: wait; }
   footer { border-top: 1px solid #e3ecf0; padding: 2rem 0 5.5rem; color: var(--gris); font-size: .85rem; }
   footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
   footer a { color: var(--petroleo); }
@@ -141,8 +144,6 @@
     <a class="boton chico" href="#contacto" data-abrir>Contáctanos</a>
   </div>
 </header>
-
-<p class="enviado" id="enviado" role="status" hidden>Recibimos tu mensaje. Te responderemos al correo que nos dejaste.</p>
 
 <main>
   <div class="portada">
@@ -276,11 +277,11 @@
   <form method="dialog" class="cerrar"><button aria-label="Cerrar">×</button></form>
   <h2 id="titulo-formulario">Conéctate con Exacta</h2>
   <p>Completa el formulario y te responderemos por correo.</p>
-  <form action="https://formsubmit.co/stivenprado92@hotmail.com" method="POST">
-    <input type="hidden" name="_subject" value="Nueva consulta desde exactaec.com">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_next" value="https://exactaec.com/?enviado=1">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form id="envio" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="6944e85e-1eee-4558-85e6-5d6811c7fa09">
+    <input type="hidden" name="subject" value="Nueva consulta desde exactaec.com">
+    <input type="hidden" name="from_name" value="Web de Exacta">
+    <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
     <div class="campos">
       <label>Nombre *<input name="nombre" autocomplete="name" required maxlength="80"></label>
       <label>Correo electrónico *<input type="email" name="email" autocomplete="email" required maxlength="120"></label>
@@ -298,18 +299,37 @@
       </label>
       <label class="ancha">Mensaje *<textarea name="mensaje" rows="5" required maxlength="2000"></textarea></label>
     </div>
-    <p class="aviso">Usaremos tus datos solo para responderte. El envío lo procesa FormSubmit, un servicio externo.</p>
+    <p class="aviso">Usaremos tus datos solo para responderte. El envío lo procesa Web3Forms, un servicio externo.</p>
     <button class="boton" type="submit">Enviar solicitud</button>
+    <p class="resultado" id="resultado" role="status"></p>
   </form>
 </dialog>
 
 <script>
   const dialogo = document.getElementById('formulario');
   document.querySelectorAll('[data-abrir]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); dialogo.showModal(); }));
-  if (new URLSearchParams(location.search).has('enviado')) {
-    document.getElementById('enviado').hidden = false;
-    history.replaceState(null, '', location.pathname);
-  }
+  const envio = document.getElementById('envio');
+  const resultado = document.getElementById('resultado');
+  envio.addEventListener('submit', async e => {
+    e.preventDefault();
+    const boton = envio.querySelector('[type=submit]');
+    boton.disabled = true;
+    resultado.className = 'resultado';
+    resultado.textContent = 'Enviando…';
+    try {
+      const r = await fetch(envio.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(envio) });
+      const datos = await r.json();
+      if (!r.ok || !datos.success) throw new Error(datos.message);
+      envio.reset();
+      resultado.classList.add('bien');
+      resultado.textContent = 'Recibimos tu mensaje. Te responderemos al correo que nos dejaste.';
+    } catch {
+      resultado.classList.add('mal');
+      resultado.textContent = 'No pudimos enviar tu mensaje. Escríbenos a stivenprado92@hotmail.com o por WhatsApp al +593 995 466 444.';
+    } finally {
+      boton.disabled = false;
+    }
+  });
 </script>
 </body>
 </html>
