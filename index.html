@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exacta · ERP y software a la medida para tu empresa</title>
-<meta name="description" content="Exacta: tu asesor de TI. ERP, facturación electrónica para el SRI y software a la medida.">
+<title>Exacta · Soluciones digitales a tu medida</title>
+<meta name="description" content="Exacta: tu asesor de TI. ERP, facturación electrónica para el SRI y software a tu medida.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:url" content="https://exactaec.com/">
+<meta property="og:title" content="Exacta · Soluciones digitales a tu medida">
+<meta property="og:description" content="Exacta: tu asesor de TI. ERP, facturación electrónica para el SRI y software a tu medida.">
+<meta property="og:image" content="https://exactaec.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
 <style>
@@ -119,12 +128,15 @@
   footer { display: flex; align-items: center; min-height: 5rem; background: #e4e8eb; border-top: 1px solid #d3dade; color: #44565f; font-size: .85rem; }
   footer .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; width: 100%; max-width: none; padding-right: 11rem; overflow-wrap: anywhere; }
   footer a { color: #005a73; }
-  .flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 6; display: flex; align-items: center; height: 3rem; box-shadow: 0 8px 24px rgba(0,30,45,.3); }
+  .flotante { position: fixed; right: 1rem; bottom: 1rem; z-index: 6; display: flex; align-items: center; height: 3rem; background: #25d366; border-color: #25d366; color: #06301a; box-shadow: 0 8px 24px rgba(0,30,45,.3); }
 
   @media (max-width: 62rem) {
     .hero, .dos, .tres, .contacto { grid-template-columns: 1fr; gap: 2.5rem; }
     .modulos { grid-template-columns: repeat(3, 1fr); }
-    .menu { display: none; }
+    html { scroll-padding-top: 6rem; }
+    .barra .ancho { flex-wrap: wrap; row-gap: 0; padding-top: .5rem; }
+    .menu { order: 3; width: 100%; justify-content: space-between; gap: .5rem; }
+    .menu a { padding: .6rem 0; }
   }
   @media (max-width: 34rem) {
     .ventana { grid-template-columns: 1fr; }
@@ -272,12 +284,12 @@
 
 <footer>
   <div class="ancho">
-    <span>© 2026 Exacta · Soluciones digitales a la medida</span>
+    <span>© 2026 Exacta · Soluciones digitales a tu medida</span>
     <a href="mailto:stivenprado92@hotmail.com">stivenprado92@hotmail.com</a>
   </div>
 </footer>
 
-<a class="boton flotante" href="#contacto" data-abrir>Escríbenos</a>
+<a class="boton flotante" href="https://wa.me/593995466444?text=Hola%2C%20quiero%20una%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">WhatsApp</a>
 
 <dialog id="formulario" aria-labelledby="titulo-formulario">
   <form method="dialog" class="cerrar"><button aria-label="Cerrar">×</button></form>
