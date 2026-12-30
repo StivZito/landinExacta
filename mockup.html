@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exacta · Asesoría de TI y software a la medida</title>
+<meta name="description" content="Exacta: tu asesor de TI. Software a la medida, ERP y facturación electrónica para el SRI.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap">
+<style>
+  :root { --noche: #0c3447; --petroleo: #0b6182; --cian: #19c3e3; --niebla: #eef5f7; --texto: #183240; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font: 1rem/1.65 Montserrat, "Segoe UI", system-ui, sans-serif; color: var(--texto); background: #fff; }
+  .ancho { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  h1, h2, h3 { text-wrap: balance; line-height: 1.15; margin: 0 0 1rem; letter-spacing: -.01em; }
+  h1 { font-size: clamp(2.2rem, 5.5vw, 3.9rem); font-weight: 800; }
+  h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 800; color: var(--noche); }
+  h3 { font-size: 1.25rem; font-weight: 700; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--petroleo); }
+  a:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+
+  .portada { background: var(--noche); color: #fff; }
+  .portada nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .marca { display: flex; align-items: center; gap: .6rem; font-weight: 800; font-size: 1.35rem; }
+  nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: #fff; text-decoration: none; font-weight: 500; font-size: .95rem; }
+  nav a:hover { color: var(--cian); }
+  .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 3rem; align-items: center; padding-top: 3.5rem; padding-bottom: 4.5rem; }
+  .hero p { font-size: 1.15rem; max-width: 34rem; color: #cfe3ea; }
+  .hero svg { width: 100%; max-width: 20rem; justify-self: center; }
+  .botones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+  .boton { display: inline-block; padding: .85rem 1.5rem; border-radius: 4px; font-weight: 700; text-decoration: none; background: var(--cian); color: var(--noche); border: 2px solid var(--cian); }
+  .boton.hueco { background: transparent; color: #fff; border-color: #4d7688; }
+  /* la regla: "a medida" */
+  .regla { height: 22px; background:
+      repeating-linear-gradient(90deg, var(--cian) 0 2px, transparent 2px 60px) bottom / 100% 100% no-repeat,
+      repeating-linear-gradient(90deg, #6f98a9 0 1px, transparent 1px 12px) bottom / 100% 45% no-repeat; }
+
+  section { padding: 4.5rem 0; }
+  .intro { max-width: 36rem; margin-bottom: 2.5rem; }
+  .soluciones { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; }
+  .solucion { background: var(--niebla); padding: 2rem; border-radius: 6px; }
+  .solucion svg { width: 56px; height: 56px; margin-bottom: 1rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; color: var(--petroleo); }
+  .solucion ul { margin: 0; padding-left: 1.1rem; }
+  .solucion li::marker { color: var(--petroleo); }
+  .principal { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; grid-row: span 2; background: var(--petroleo); color: #fff; padding: 2.5rem; }
+  .principal h3 { font-size: 1.9rem; }
+  .principal svg { width: 112px; height: 112px; color: var(--cian); margin-bottom: 1.75rem; }
+  .principal li::marker { color: var(--cian); }
+
+  .proceso { background: var(--niebla); }
+  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+  .pasos li { counter-increment: paso; border-top: 3px solid var(--petroleo); padding-top: 1rem; }
+  .pasos li::before { content: counter(paso); font-size: 2.5rem; font-weight: 800; color: var(--petroleo); line-height: 1; display: block; margin-bottom: .75rem; }
+
+  .contacto { background: var(--noche); color: #cfe3ea; }
+  .contacto h2 { color: #fff; max-width: 32rem; }
+  .contacto a:not(.boton) { color: var(--cian); }
+  footer { background: var(--noche); color: #8fb0bd; font-size: .85rem; padding: 1.5rem 0; border-top: 1px solid #1e4a5f; }
+
+  @media (max-width: 52rem) {
+    .hero, .soluciones { grid-template-columns: 1fr; }
+    .hero { padding-top: 1.5rem; }
+    .hero svg { max-width: 11rem; grid-row: 1; justify-self: start; }
+    .principal { grid-row: auto; }
+    .pasos { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 30rem) { .pasos { grid-template-columns: 1fr; } nav ul { gap: 1rem; } }
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <nav class="ancho" aria-label="Principal">
+    <span class="marca"><img src="logo.png" alt="" width="36" height="36">Exacta</span>
+    <ul>
+      <li><a href="#soluciones">Soluciones</a></li>
+      <li><a href="#proceso">Cómo trabajamos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+  <div class="ancho hero">
+    <div>
+      <h1>Tu asesor de TI, con software a tu medida</h1>
+      <p>Primero entendemos cómo trabaja tu empresa. Después te recomendamos qué tecnología necesitas y la construimos contigo.</p>
+      <div class="botones">
+        <a class="boton" href="mailto:zito351@gmail.com?subject=Quiero%20una%20asesor%C3%ADa">Pide una asesoría</a>
+        <a class="boton hueco" href="#soluciones">Ver soluciones</a>
+      </div>
+    </div>
+    <!-- logo acotado como un plano -->
+    <svg viewBox="0 0 240 240" aria-hidden="true">
+      <image href="logo.png" x="50" y="30" width="160" height="160"/>
+      <path d="M50 214H210M50 205v18M210 205v18M26 30V190M17 30h18M17 190h18" stroke="#19c3e3" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+  <div class="regla" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section id="soluciones">
+    <div class="ancho">
+      <div class="intro">
+        <h2>Nuestras soluciones de software</h2>
+        <p>Empezamos por lo que tu negocio necesita, sea un sistema nuevo o uno que ya está listo para usar.</p>
+      </div>
+      <div class="soluciones">
+        <article class="solucion principal">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="8" width="56" height="38" rx="3"/><path d="M22 56h20M32 46v10M23 20l-8 7 8 7M41 20l8 7-8 7M36 17l-8 20"/></svg>
+          <h3>Software a medida</h3>
+          <p>¿Necesitas una solución única para un desafío específico? Desarrollamos software personalizado que se adapta exactamente a tus procesos y objetivos.</p>
+          <ul>
+            <li>Soluciones personalizadas</li>
+            <li>Análisis profundo de necesidades</li>
+            <li>Experiencia de usuario intuitiva</li>
+          </ul>
+        </article>
+        <article class="solucion">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 8v48h48M20 46V34M32 46V20M44 46V28"/></svg>
+          <h3>ERP integral</h3>
+          <p>Controla finanzas, inventario, ventas y más, todo desde una única plataforma.</p>
+          <ul>
+            <li>Gestión centralizada</li>
+            <li>Reportes en tiempo real</li>
+            <li>Escalabilidad para tu negocio</li>
+          </ul>
+        </article>
+        <article class="solucion">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 6h36v52l-6-4-6 4-6-4-6 4-6-4-6 4zM23 20h18M23 30h18M23 40h10"/></svg>
+          <h3>Facturación electrónica</h3>
+          <p>Cumple con la normativa del SRI sin complicaciones. Genera y gestiona facturas electrónicas de forma rápida y segura.</p>
+          <ul>
+            <li>Conforme al SRI</li>
+            <li>Emisión automática</li>
+            <li>Integración sencilla</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="proceso">
+    <div class="ancho">
+      <div class="intro">
+        <h2>Cómo trabajamos contigo</h2>
+        <p>Una asesoría antes de escribir una sola línea de código.</p>
+      </div>
+      <ol class="pasos">
+        <li><h3>Escuchamos</h3><p>Revisamos tus procesos y las herramientas que usas hoy.</p></li>
+        <li><h3>Proponemos</h3><p>Te explicamos qué conviene hacer, qué no, y por qué.</p></li>
+        <li><h3>Construimos</h3><p>Desarrollamos por entregas para que puedas probar y ajustar.</p></li>
+        <li><h3>Acompañamos</h3><p>Capacitamos a tu equipo y damos soporte después del arranque.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="ancho">
+      <h2>Cuéntanos qué quieres resolver</h2>
+      <p>Escríbenos a <a href="mailto:zito351@gmail.com">zito351@gmail.com</a> y cuéntanos sobre tu empresa.</p>
+      <p><a class="boton" href="mailto:zito351@gmail.com?subject=Quiero%20una%20asesor%C3%ADa">Pide una asesoría</a></p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="ancho">© 2026 Exacta · Soluciones digitales a la medida</div></footer>
+</body>
+</html>
